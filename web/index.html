@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniRAG · Tra cứu IUH</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/ui.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#145b4a"/>
+      <path d="M9 12v15l11 4 11-4V12l-11 4z" fill="none" stroke="#fffcf0" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M20 16v15" stroke="#fffcf0" stroke-width="2"/>
+      <path d="M19 5l1.8 4 4.2 1.5-4.2 1.6L19 16l-1.7-3.9-4-1.6 4-1.5z" fill="#ffd487"/>
+    </svg>UniRAG
+  </a>
+  <span class="school">Đại học Công nghiệp TP.HCM</span>
+  <button id="library" class="secondary" type="button">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v14M7 3v14M11 3v14M14 3l3 14"/></svg>
+    Thư viện <span id="count"></span>
+  </button>
+</header>
+<main>
+  <section id="intro">
+    <div class="kicker"><i></i> TRỢ LÝ HỌC VỤ IUH</div>
+    <h1>Bạn muốn tra cứu <em>điều gì?</em></h1>
+    <p>Đặt câu hỏi bằng tiếng Việt và mở đúng trang PDF để đối chiếu.</p>
+  </section>
+  <form>
+    <textarea id="query" required rows="3" maxlength="500" aria-label="Câu hỏi" placeholder="Ví dụ, em cần điều kiện gì để xin nghỉ học tạm thời?"></textarea>
+    <div class="tools">
+      <select id="mode" aria-label="Cách tìm kiếm">
+        <option value="hybrid">Kết hợp</option>
+        <option value="dense">BGE-M3</option>
+        <option value="bm25">BM25</option>
+      </select>
+      <label><input type="checkbox" id="generate" checked> Trả lời bằng AI</label>
+      <button id="submit" type="submit" aria-label="Tra cứu">
+        <span>Tra cứu</span><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M10 17V3m-6 6 6-6 6 6"/></svg>
+      </button>
+    </div>
+  </form>
+  <div id="status" role="status"></div>
+  <section id="results" hidden>
+    <div id="meta"></div>
+    <div id="answer"></div>
+    <h2>Trích đoạn tìm được</h2>
+    <div id="sources"></div>
+    <button id="clear" class="secondary" type="button">Đặt câu hỏi mới</button>
+  </section>
+  <section id="examples">
+    <h2>Thử một câu hỏi</h2>
+    <div class="grid">
+      <button><small>01 &nbsp; / &nbsp; Thực tập</small>Hồ sơ giấy thực tập HK1 2025–2026 của bộ môn Phương pháp giảng dạy nộp ở đâu?</button>
+      <button><small>02 &nbsp; / &nbsp; Ký túc xá</small>Tân sinh viên năm 2025 đăng ký ký túc xá online trong thời gian nào?</button>
+      <button><small>03 &nbsp; / &nbsp; Học vụ</small>Đơn xin phúc khảo bài thi phải gửi đến những đơn vị nào?</button>
+    </div>
+  </section>
+</main>
+<footer>UniSage IUH · Bản thử nghiệm chạy trên máy cá nhân. Quy định có thể thay đổi theo năm học.</footer>
+<dialog>
+  <div class="row"><h2>Thư viện IUH</h2><button id="close" aria-label="Đóng">×</button></div>
+  <input id="filter" placeholder="Tìm theo tên tài liệu…" aria-label="Tìm tài liệu">
+  <div id="files"></div>
+</dialog>
+</body>
+</html>
